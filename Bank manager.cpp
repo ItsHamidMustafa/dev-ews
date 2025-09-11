@@ -5,6 +5,7 @@
 #include <fstream>
 #include <thread>
 #include <chrono>
+#include <algorithm>
 
 using namespace std;
 ofstream userCreds("userCredentials.txt", ios::app), bankLogging("bankLogging.txt", ios::app);
