@@ -130,30 +130,66 @@ public:
         }
     }
 
-    void login() {
-        int accountId;
-        string password;
-        cout << "Enter your account ID: ";
-        cin >> accountId;
+    // void login() {
+    //     int accountId;
+    //     string password;
+    //     cout << "Enter your account ID: ";
+    //     cin >> accountId;
 
-        cout << "Enter password: ";
-        cin >> password;
+    //     cout << "Enter password: ";
+    //     cin >> password;
 
-        for (auto& account : accounts) {
-            if (account.getAccountId() == accountId && account.getPassword() == password) {
+    //     for (auto& account : accounts) {
+    //         if (account.getAccountId() == accountId && account.getPassword() == password) {
+    //             currentAccount = &account;
+    //             system("cls");
+    //             displayMessage("Login successful. Welcome, ");
+    //             cout << currentAccount->getUsername() << "!\n";
+    //             if (bankLogging.is_open()) {
+    //                 bankLogging << "[ ACCOUNT ] \t" << currentAccount->getUsername() << " with account ID " << currentAccount->getAccountId() << " logged in successfully!" << endl;
+    //             }
+    //             return;
+    //         }
+    //     }
+
+    //     displayMessage("Invalid username or password. Login failed.\n");
+    // }
+
+void login() {
+    string input;
+    string password;
+
+    cout << "Enter your account ID or username: ";
+    cin >> input;
+
+    cout << "Enter password: ";
+    cin >> password;
+
+    // Try to interpret input as account ID
+    bool isNumber = all_of(input.begin(), input.end(), ::isdigit);
+    for (auto& account : accounts) {
+        if ((isNumber && account.getAccountId() == stoi(input)) ||
+            (!isNumber && account.getUsername() == input)) {
+            
+            if (account.getPassword() == password) {
                 currentAccount = &account;
                 system("cls");
                 displayMessage("Login successful. Welcome, ");
                 cout << currentAccount->getUsername() << "!\n";
+
                 if (bankLogging.is_open()) {
-                    bankLogging << "[ ACCOUNT ] \t" << currentAccount->getUsername() << " with account ID " << currentAccount->getAccountId() << " logged in successfully!" << endl;
+                    bankLogging << "[ ACCOUNT ] \t" << currentAccount->getUsername()
+                                << " with account ID " << currentAccount->getAccountId()
+                                << " logged in successfully!" << endl;
                 }
                 return;
             }
         }
-
-        displayMessage("Invalid username or password. Login failed.\n");
     }
+
+    displayMessage("Invalid username or password. Login failed.\n");
+}
+
 
     void deposit() {
         double amount;
